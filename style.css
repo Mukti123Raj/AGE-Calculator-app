@@ -25,17 +25,31 @@
     border-radius: 10px;
     background: rgba(255,255,255,0.3);
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    gap: 20px;
 }
-.input-box input{
-    flex: 1;
-    margin-right: 20px;
+.age-inputs{
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(120px, 1fr));
+    gap: 15px;
+}
+.input-field{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.input-field label{
+    color: #0c3f2d;
+    font-weight: 600;
+}
+.input-field input{
+    width: 100%;
     padding: 20px 14px;
     border: 0;
     outline: 0;
     font-size: 18px;
     border-radius: 5px;
-    position: relative;
 }
 .input-box button{
     background: #ffff76;
@@ -46,19 +60,29 @@
     font-weight: 500;
     color: #333;
     cursor: pointer;
-}
-.input-box input::-webkit-calendar-picker-indicator{
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: auto;
-    width: auto;
-    position: absolute;
-    background-position: calc(100% - 10px);
-    background-size: 30px;
-    cursor: pointer;
+    align-self: flex-start;
 }
 #result{
     font-size: 30px;
+    line-height: 1.4;
+}
+
+@media (max-width: 700px){
+    .calculator{
+        margin-left: 0;
+        margin-top: 20%;
+    }
+
+    .calculator h1{
+        font-size: 44px;
+    }
+
+    .age-inputs{
+        grid-template-columns: 1fr;
+    }
+
+    .input-box button{
+        width: 100%;
+        align-self: stretch;
+    }
 }

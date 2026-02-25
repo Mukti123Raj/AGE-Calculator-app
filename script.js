@@ -1,46 +1,59 @@
-let userInput = document.getElementById("date");
-userInput.max= new Date().toISOString().split("T")[0];
+const yearsInput = document.getElementById("years");
+const monthsInput = document.getElementById("months");
+const daysInput = document.getElementById("days");
+const resultElement = document.getElementById("result");
 
-// let result = document.getElementById("result");
-
-function calculateAge(){
-    let birthDate=new Date(userInput.value);
-
-    let d1= birthDate.getDate();
-    let m1= birthDate.getMonth();
-    let y1= birthDate.getFullYear();
-
-    let today=new Date();
-
-    let d2= today.getDate();
-    let m2= today.getMonth();
-    let y2= today.getFullYear();
-
-    let d3,m3,y3;
-    y3=y2-y1;
-    if(m2>=m1){
-        m3=m2-m1;
+function calculateBirthDate() {
+    const rawValues = [yearsInput.value, monthsInput.value, daysInput.value];
+    if (rawValues.some((value) => value.trim() === "")) {
+        resultElement.textContent = "Please enter valid non-negative values.";
+        return;
     }
-    else{
-        y3--;
-        m3=12+m2-m1;
+
+    const [years, months, days] = rawValues.map((value) => Number(value));
+    if ([years, months, days].some((value) => !Number.isInteger(value) || value < 0)) {
+        resultElement.textContent = "Please enter valid non-negative values.";
+        return;
     }
-    if(d2>=d1){
-        d3=d2-d1;
-    }
-    else{
-        m3--;
-        d3=getDaysInMonth(y1,m1) + d2-d1;
-    }
-    if(m3<0){
-        m3=11;
-        y3--;
-    }
-    
-    
-    document.getElementById("result").innerHTML = `You are ${y3} years, ${m3} months and ${d3} days old`;
+
+    let birthDate = new Date();
+    birthDate.setHours(12, 0, 0, 0);
+    birthDate = subtractDays(birthDate, days);
+    birthDate = subtractMonths(birthDate, months);
+    birthDate = subtractYears(birthDate, years);
+
+    resultElement.textContent = `Estimated date of birth: ${formatDate(birthDate)}`;
 }
 
-function getDaysInMonth(year,month){
-    return new Date(year,month,0).getDate();
+function subtractYears(date, years) {
+    const year = date.getFullYear() - years;
+    const month = date.getMonth();
+    const day = Math.min(date.getDate(), getDaysInMonth(year, month));
+    return new Date(year, month, day);
+}
+
+function subtractMonths(date, months) {
+    const totalMonths = date.getFullYear() * 12 + date.getMonth() - months;
+    const year = Math.floor(totalMonths / 12);
+    const month = ((totalMonths % 12) + 12) % 12;
+    const day = Math.min(date.getDate(), getDaysInMonth(year, month));
+    return new Date(year, month, day);
+}
+
+function subtractDays(date, days) {
+    const updatedDate = new Date(date);
+    updatedDate.setDate(updatedDate.getDate() - days);
+    return updatedDate;
+}
+
+function getDaysInMonth(year, monthIndex) {
+    return new Date(year, monthIndex + 1, 0).getDate();
+}
+
+function formatDate(date) {
+    return date.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+    });
 }
