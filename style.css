@@ -6,9 +6,9 @@
 .container{
     width: 100%;
     min-height: 100vh;
-    color: #fff;
+    color: #000;
     padding: 10px;
-    background: linear-gradient(135deg,#0d6b3e,#8de8b0);
+    background: green;
 }
 .calculator{
     width: 100%;
